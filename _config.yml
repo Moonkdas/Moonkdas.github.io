@@ -1,0 +1,5 @@
+name: Moonkyu Jung
+markdown: kramdown
+exclude:
+  - README.md
+  - .vscode

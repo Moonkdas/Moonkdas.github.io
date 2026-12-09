@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Learning Whole-Body Manipulation for Quadrupedal Robot</title>
+	<link rel="stylesheet" type="text/css" href="../../css/main.css">
+</head>
+<body>
+<div class="container">
+
+	<div class="project-header">
+		<h1>Learning Whole-Body Manipulation for Quadrupedal Robot</h1>
+		<div class="venue"><i>IEEE Robotics and Automation Letters (RA-L) 2024</i></div>
+		<div class="authors">
+			<span>Seunghun Jeon<sup>1</sup></span>
+			<span><b>Moonkyu Jung</b><sup>1</sup></span>
+			<span>Suyoung Choi<sup>1</sup></span>
+			<span>Beomjoon Kim<sup>2</sup></span>
+			<span>Jemin Hwangbo<sup>1</sup></span>
+		</div>
+		<div class="affil">
+			Korea Advanced Institute of Science and Technology (KAIST)<br>
+			<sup>1</sup>Robotics &amp; Artificial Intelligence Lab &emsp;
+			<sup>2</sup>Intelligent Mobile-Manipulation Lab
+		</div>
+		<div class="links">
+			[<a href="https://doi.org/10.1109/LRA.2023.3335777">Paper</a>]
+			[<a href="https://arxiv.org/abs/2308.16820">arXiv</a>]
+			[<a href="https://youtu.be/fO_PVr27QxU">Video</a>]
+		</div>
+	</div>
+
+	<figure>
+		<img src="teaser.jpg" alt="Whole-body manipulation of large and heavy objects">
+		<figcaption>
+			The quadruped pushes and re-positions large, heavy objects (boxes and cylinders) using its whole body,
+			without explicit object models.
+		</figcaption>
+	</figure>
+
+	<hr>
+
+	<h3>Abstract</h3>
+	We propose a learning-based system for enabling quadrupedal robots to manipulate large, heavy objects using their whole body.
+	Our system is based on a hierarchical control strategy that uses the deep latent variable embedding which captures manipulation-relevant
+	information from interactions, proprioception, and action history, allowing the robot to implicitly understand object properties.
+	We evaluate our framework in both simulation and real-world scenarios.
+	In the simulation, it achieves a success rate of 93.6% in accurately re-positioning and re-orienting various objects within a tolerance of 0.03 m and 5&deg;.
+	Real-world experiments demonstrate the successful manipulation of objects such as a 19.2 kg water-filled drum and a 15.3 kg plastic box filled with heavy objects while the robot weighs 27 kg.
+	Unlike previous works that focus on manipulating small and light objects using prehensile manipulation, our framework illustrates the possibility of using quadrupeds
+	for manipulating large and heavy objects that are ungraspable with the robot's entire body.
+	Our method does not require explicit object modeling and offers significant computational efficiency compared to optimization-based methods.
+
+	<h3>Method</h3>
+	<figure>
+		<img src="method.jpg" alt="Hierarchical controller overview">
+		<figcaption>
+			<b>Hierarchical control.</b> Step 1: a low-level locomotion controller is trained to follow velocity commands.
+			Step 2: with the low-level controller frozen, a high-level controller is trained on randomized objects; an LSTM encoder
+			learns a latent embedding of object properties from observation and action history, supervised by privileged information during training.
+		</figcaption>
+	</figure>
+
+	<h3>Video</h3>
+	<div class="video">
+		<iframe src="https://www.youtube.com/embed/fO_PVr27QxU" title="Learning Whole-body Manipulation for Quadrupedal Robot" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+	</div>
+
+	<h3>BibTeX</h3>
+	<pre>
+@article{jeon2024learning,
+  title={Learning Whole-Body Manipulation for Quadrupedal Robot},
+  author={Jeon, Seunghun and Jung, Moonkyu and Choi, Suyoung and Kim, Beomjoon and Hwangbo, Jemin},
+  journal={IEEE Robotics and Automation Letters},
+  volume={9},
+  number={1},
+  pages={699--706},
+  year={2024},
+  doi={10.1109/LRA.2023.3335777}
+}
+</pre>
+
+	<p><a href="../../index.html">&larr; Back to home</a></p>
+
+</div>
+</body>
+</html>

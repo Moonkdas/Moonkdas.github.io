@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Learning Dynamic Pick-and-Place for a Legged Manipulator</title>
+	<link rel="stylesheet" type="text/css" href="../../css/main.css">
+</head>
+<body>
+<div class="container">
+
+	<div class="project-header">
+		<h1>Learning Dynamic Pick-and-Place for a Legged Manipulator</h1>
+		<div class="venue"><i>IEEE Robotics and Automation Letters (RA-L) 2026</i></div>
+		<div class="authors">
+			<span><b>Moonkyu Jung</b><sup>1</sup></span>
+			<span>Jiseong Lee<sup>1</sup></span>
+			<span>Zhengmao He<sup>2</sup></span>
+			<span>Donghoon Youm<sup>1</sup></span>
+			<span>Juhyeok Mun<sup>1</sup></span>
+			<span>HyeongJun Kim<sup>1</sup></span><br>
+			<span>Hyunsik Oh<sup>1</sup></span>
+			<span>Donghyuk Choi<sup>1</sup></span>
+			<span>Jungwoo Hur<sup>1</sup></span>
+			<span>Jie Song<sup>2</sup></span>
+			<span>Jemin Hwangbo<sup>1</sup></span>
+		</div>
+		<div class="affil">
+			<sup>1</sup>Robotics &amp; Artificial Intelligence Lab, KAIST &emsp;
+			<sup>2</sup>The Hong Kong University of Science and Technology (Guangzhou)
+		</div>
+		<div class="links">
+			[<a href="https://doi.org/10.1109/LRA.2026.3688092">Paper</a>]
+			[<a href="https://arxiv.org/abs/2605.15713">arXiv</a>]
+			[<a href="https://youtu.be/LZwVcr40aUg">Video</a>]
+		</div>
+	</div>
+
+	<figure>
+		<img src="teaser.jpg" alt="Dynamic pick-and-place snapshots" style="max-width: 640px;">
+		<figcaption>
+			Sequential snapshots of real-world deployments. Top: transferring an object from the floor to a 1.1 m-high tabletop.
+			Bottom: transferring an object from a tabletop down to the floor.
+		</figcaption>
+	</figure>
+
+	<hr>
+
+	<h3>Abstract</h3>
+	Legged manipulators extend robotic capabilities beyond static manipulation by integrating agile locomotion with versatile arm control.
+	However, achieving precise manipulation while maintaining coordinated locomotion remains a major challenge.
+	This work presents a hierarchical reinforcement learning framework for dynamic pick-and-place tasks using a quadruped equipped with a 6-DOF robotic arm.
+	The framework incorporates an explicit mass estimation module enabling adaptive whole-body control for objects with varying weights.
+	In simulation, the system achieves an 86.05% success rate with payloads up to 2.3 kg.
+	The approach is further validated through real-world experiments across six representative scenarios with controlled variations in object physical properties (size and mass) and task heights.
+	Specifically, within a wide vertical workspace ranging from ground level to 1.1 m-high tabletops, the system demonstrates an average success rate of 73.3% for payloads up to 1.3 kg, with an average execution time of 4.06 s.
+	Unlike prior works that handle lightweight objects and execute pick-and-place motions with slow, piecewise motions, the proposed framework exploits concurrent locomotion and manipulation for dynamic, continuous execution.
+	These results demonstrate the potential of quadrupedal mobile manipulators for adaptive, whole-body pick-and-place with heavier payloads and extended workspaces.
+
+	<h3>Method</h3>
+	<figure>
+		<img src="method.png" alt="Hierarchical training framework">
+		<figcaption>
+			<b>Hierarchical training framework.</b> Step 1: a low-level locomotion controller is trained with reinforcement learning to stabilize
+			the whole body under random arm disturbances. Step 2: the low-level actor is frozen, and a high-level pick-and-place controller is
+			trained jointly with an LSTM estimator that predicts object mass and contact state from proprioceptive and exteroceptive histories.
+		</figcaption>
+	</figure>
+
+	<h3>Video</h3>
+	<div class="video">
+		<iframe src="https://www.youtube.com/embed/LZwVcr40aUg" title="Learning Dynamic Pick-and-Place for a Legged Manipulator" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+	</div>
+
+	<h3>BibTeX</h3>
+	<pre>
+@article{jung2026dynamic,
+  title={Learning Dynamic Pick-and-Place for a Legged Manipulator},
+  author={Jung, Moonkyu and Lee, Jiseong and He, Zhengmao and Youm, Donghoon and Mun, Juhyeok and Kim, HyeongJun and Oh, Hyunsik and Choi, Donghyuk and Hur, Jungwoo and Song, Jie and Hwangbo, Jemin},
+  journal={IEEE Robotics and Automation Letters},
+  volume={11},
+  number={6},
+  pages={7652--7659},
+  year={2026},
+  doi={10.1109/LRA.2026.3688092}
+}
+</pre>
+
+	<p><a href="../../index.html">&larr; Back to home</a></p>
+
+</div>
+</body>
+</html>

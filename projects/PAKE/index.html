@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>PAKE: Learning Whole-Body Loco-Manipulation with Partial Kinematic Embeddings</title>
+	<link rel="stylesheet" type="text/css" href="../../css/main.css">
+</head>
+<body>
+<div class="container">
+
+	<div class="project-header">
+		<h1>PAKE: Learning Whole-Body Loco-Manipulation with Partial Kinematic Embeddings</h1>
+		<div class="venue"><i>IEEE Robotics and Automation Letters (RA-L) 2026</i></div>
+		<div class="authors">
+			<span>Zhengmao He<sup>1*</sup></span>
+			<span><b>Moonkyu Jung</b><sup>2*</sup></span>
+			<span>Hyeongjun Kim<sup>2</sup></span>
+			<span>Jiseong Lee<sup>2</sup></span><br>
+			<span>Hui Zhang<sup>3</sup></span>
+			<span>Jemin Hwangbo<sup>2</sup></span>
+			<span>Jie Song<sup>1,3,4</sup></span>
+		</div>
+		<div class="affil">
+			<sup>1</sup>HKUST (Guangzhou) &emsp;
+			<sup>2</sup>KAIST &emsp;
+			<sup>3</sup>ETH Z&uuml;rich &emsp;
+			<sup>4</sup>HKUST<br>
+			<sup>*</sup>Equal contribution
+		</div>
+		<div class="links">
+			[<a href="https://doi.org/10.1109/LRA.2026.3747622">Paper</a>]
+			[<a href="https://arxiv.org/abs/2607.11041">arXiv</a>]
+			[<a href="https://youtu.be/LYUzyUugQB4">Video</a>]
+		</div>
+	</div>
+
+	<figure>
+		<img src="teaser.jpg" alt="PAKE real-world loco-manipulation tasks">
+		<figcaption>
+			Real-world whole-body loco-manipulation with a quadruped equipped with a six-DoF arm.
+		</figcaption>
+	</figure>
+
+	<hr>
+
+	<h3>Abstract</h3>
+	Loco-manipulation has recently shown promising capabilities; however, achieving high-precision control, managing the high-dimensional action space
+	induced by many degrees of freedom (DoFs), and fully exploiting the inherent redundancy of whole-body systems remain challenging.
+	In this paper, we propose a novel whole-body control framework that effectively addresses these challenges by decomposing the complex loco-manipulation
+	problem into partial reference motion generation and low-level imitation control.
+	We introduce a new Kinematic Normalizing Flow (KNF) model, trained on a large-scale kinematic dataset, that generates diverse partial kinematic references.
+	A high-level controller is then trained to navigate the KNF's latent space to exploit redundant solutions, while a low-level controller learns dynamically consistent motion execution.
+	We validate our approach on the quadrupedal robot equipped with a six-DoF robotic arm.
+	In simulation, PAKE outperforms the evaluated baselines in tracking accuracy and feasible workspace coverage on the 4,000-target benchmark.
+	For hardware deployment, we evaluate the system over 24 episodes across 8 different mobile loco-manipulation tasks.
+	The system achieves end-effector pose-tracking errors of 4.5 cm and 0.14 rad, while maintaining accurate locomotion tracking with linear and angular velocity errors of 0.1 m/s and 0.01 rad/s, respectively.
+	Our method represents a practical and powerful solution for accurate and generalized whole-body loco-manipulation in high-DoF robotic systems,
+	with promising potential for diverse downstream robotic tasks.
+
+	<h3>Method</h3>
+	<figure>
+		<img src="method.png" alt="PAKE training pipeline">
+		<figcaption>
+			<b>Training pipeline.</b> (1) The Kinematic Normalizing Flow (KNF) is trained on partial forward-kinematics samples of the arm and base.
+			(2) A low-level mimic controller learns to track the generated references. (3) A high-level controller navigates the KNF latent space,
+			while the low-level controller is fine-tuned.
+		</figcaption>
+	</figure>
+
+	<h3>Video</h3>
+	<div class="video">
+		<iframe src="https://www.youtube.com/embed/LYUzyUugQB4" title="PAKE: Learning Whole-Body Loco-Manipulation with Partial Kinematic Embeddings" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+	</div>
+
+	<h3>BibTeX</h3>
+	<pre>
+@article{he2026pake,
+  title={PAKE: Learning Whole-Body Loco-Manipulation with Partial Kinematic Embeddings},
+  author={He, Zhengmao and Jung, Moonkyu and Kim, Hyeongjun and Lee, Jiseong and Zhang, Hui and Hwangbo, Jemin and Song, Jie},
+  journal={IEEE Robotics and Automation Letters},
+  volume={11},
+  number={12},
+  pages={14948--14955},
+  year={2026},
+  doi={10.1109/LRA.2026.3747622}
+}
+</pre>
+
+	<p><a href="../../index.html">&larr; Back to home</a></p>
+
+</div>
+</body>
+</html>
