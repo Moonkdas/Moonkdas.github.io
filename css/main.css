@@ -54,6 +54,9 @@ pre {
 .profile ul {
     padding-left: 20px;
 }
+.profile p:first-child {
+    margin-top: 0;
+}
 
 /* ---------- Home: publication list ---------- */
 .pub {
